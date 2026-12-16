@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An educational phishing URL checker that explains suspicious URL patterns.">
+  <title>LinkSentry — Phishing URL Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">L</span><span>Link<span class="brand-accent">Sentry</span></span></a>
+    <span class="header-tag"><span class="status-dot"></span> URL SECURITY SCANNER</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THINK BEFORE YOU CLICK</div>
+      <h1>Is that link<br><span class="gradient-text">really safe?</span></h1>
+      <p class="hero-copy">Check a URL for common phishing signals. Get a clear risk assessment and understand what makes a link suspicious.</p>
+    </section>
+
+    <section class="scanner-card" aria-label="URL scanner">
+      <div class="card-heading">
+        <div><span class="card-kicker">01 / SCAN A LINK</span><h2>Enter a website URL</h2></div>
+        <div class="shield-icon">⌑</div>
+      </div>
+      <form id="scan-form">
+        <label for="url-input">WEBSITE ADDRESS</label>
+        <div class="input-wrap">
+          <span class="input-prefix">↗</span>
+          <input id="url-input" name="url" type="text" placeholder="https://example.com" autocomplete="url" required>
+          <button id="scan-button" type="submit"><span>Scan URL</span><span class="button-arrow">→</span></button>
+        </div>
+        <p class="input-hint"><span class="lock">⌑</span> We analyze the URL text only. We do not visit the website.</p>
+      </form>
+
+      <div id="loading" class="loading hidden"><span class="spinner"></span> Analyzing URL patterns…</div>
+      <div id="error" class="error-box hidden" role="alert"></div>
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-top">
+          <div><span class="card-kicker">02 / SCAN RESULT</span><h2 id="result-title">Risk assessment</h2></div>
+          <span id="risk-pill" class="risk-pill">—</span>
+        </div>
+        <div class="score-row">
+          <div class="score-number"><span id="score">0</span><small>/ 100</small></div>
+          <div class="score-info"><div class="score-track"><div id="score-fill"></div></div><p id="summary"></p></div>
+        </div>
+        <div class="domain-row"><span>DOMAIN CHECKED</span><strong id="domain"></strong></div>
+        <div class="reason-heading"><h3>What we noticed</h3><span id="checks-count">0 checks triggered</span></div>
+        <ul id="reasons" class="reason-list"></ul>
+        <p id="no-reasons" class="no-reasons hidden">No warning patterns were detected by these basic checks.</p>
+        <p id="disclaimer" class="disclaimer"></p>
+      </section>
+    </section>
+
+    <section class="signals">
+      <div class="section-intro"><span class="card-kicker">WHAT WE LOOK FOR</span><h2>Small clues. <span class="muted-heading">Big difference.</span></h2></div>
+      <div class="signal-grid">
+        <article class="signal"><span class="signal-number">01</span><div class="signal-icon">⌁</div><h3>Suspicious structure</h3><p>Unusual symbols, long URLs and excessive subdomains.</p></article>
+        <article class="signal"><span class="signal-number">02</span><div class="signal-icon">◎</div><h3>Domain patterns</h3><p>IP-based hosts, URL shorteners and unusual domain endings.</p></article>
+        <article class="signal"><span class="signal-number">03</span><div class="signal-icon">⌑</div><h3>Security signals</h3><p>HTTPS usage and words often found in deceptive links.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>LINKSENTRY <span class="footer-dot">•</span> EDUCATIONAL PROJECT</span><span>Stay curious. Stay cautious.</span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
